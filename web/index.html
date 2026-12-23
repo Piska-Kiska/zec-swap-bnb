@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self' https://1click.chaindefuser.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>zec-swap demo: BNB Chain and native ZEC</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>BNB Chain and native ZEC</h1>
+  <p class="lead">The rules of a swap through NEAR Intents, running in your browser. This page asks for prices only: no key, no wallet, no order, no money.</p>
+
+  <form id="form" autocomplete="off" novalidate>
+    <fieldset class="ways">
+      <legend>Direction</legend>
+      <label><input type="radio" name="way" value="from_zec" checked> <span>ZEC to BNB Chain</span></label>
+      <label><input type="radio" name="way" value="to_zec"> <span>BNB Chain to ZEC</span></label>
+    </fieldset>
+
+    <label for="coin" id="coin-label">Coin you get</label>
+    <select id="coin">
+      <option>USDT</option>
+      <option>USDC</option>
+      <option>BNB</option>
+    </select>
+
+    <label for="amount" id="amount-label">Amount, ZEC</label>
+    <input id="amount" inputmode="decimal" spellcheck="false">
+
+    <label for="zec" id="zec-label">Zcash address for a refund</label>
+    <input id="zec" spellcheck="false" autocapitalize="off">
+    <div id="address" class="note" aria-live="polite" hidden></div>
+
+    <label for="own" id="own-label">Your BNB Chain address</label>
+    <input id="own" spellcheck="false" autocapitalize="off">
+
+    <p class="small">A price request sends both addresses and the amount to 1click.chaindefuser.com, which also sees your IP address. The sample values are published test addresses: never send funds to them.</p>
+    <div class="buttons">
+      <button type="submit" id="ask" disabled>Get a price</button>
+      <button type="button" id="sample">Use sample values</button>
+    </div>
+  </form>
+
+  <div id="error" class="error" role="alert" hidden></div>
+
+  <section id="result" hidden>
+    <h2>Price (not an order)</h2>
+    <dl id="figures"></dl>
+    <p class="small">The signature of the service and the echoed request (coins, amounts, addresses, deadline, slippage) were checked before these figures were read. The usual time of a price is not signed. The page adds no fee. Without a partner key the service charges its own, which its documentation puts at 0.25%; the answer does not list it separately.</p>
+  </section>
+
+  <section>
+    <h2>Why a unified address is narrowed</h2>
+    <p>A unified address can hold a shielded receiver and a public one. Given both, the sender cannot tell which one the paying service will use. Only the Orchard receiver is re-encoded into a new address and sent, so there is one possible payout.</p>
+    <p>Narrowing decides which receiver is paid. It does not hide the swap.</p>
+  </section>
+
+  <section>
+    <h2>Who sees what</h2>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Who</th><th>Sees</th></tr></thead>
+      <tbody>
+        <tr><th>Anyone</th><td>NEAR Intents publishes each swap on explorer.near-intents.org: both addresses, the amounts and the time, searchable by an address or a transaction hash.</td></tr>
+        <tr><th>NEAR Intents (1Click)</th><td>Both sides: the Zcash address, the BNB Chain address, the amounts, the time, your IP address.</td></tr>
+        <tr><th>Anyone, on NEAR</th><td>The bridge's withdrawal message carries the Zcash address the ZEC is paid to.</td></tr>
+        <tr><th>Anyone, on BNB Chain</th><td>Your address, the coin, the amount and the other address of the transfer.</td></tr>
+        <tr><th>Anyone, on Zcash, payment to the deposit address</th><td>The deposit address is transparent: the amount and the time are public.</td></tr>
+        <tr><th>Anyone, on Zcash, t address</th><td>The address, the amount and the time.</td></tr>
+        <tr><th>Anyone, on Zcash, payout to the Orchard receiver (paid through the Ironwood pool since NU6.3)</th><td>That a transaction happened. Do not count on more being hidden: the bridge may encrypt the payout with a publicly known outgoing viewing key, and then whoever looks for it can read the receiver and the amount. The explorer above lists the same payout.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="small">The two sides of a swap are publicly linked. Do not rely on this swap to separate your identities.</p>
+  </section>
+
+  <footer>
+    <p class="small"><a href="THIRD-PARTY-NOTICES.txt">Third-party notices</a></p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

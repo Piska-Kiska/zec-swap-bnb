@@ -1,0 +1,17 @@
+[package]
+name = "zec-swap-web"
+description = "The WebAssembly face of the zec-swap demo page."
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# The same version as the wasm-bindgen command line tool that build.sh runs.
+wasm-bindgen = "=0.2.130"
+zec-swap = { path = "../../zec-swap" }
+zec-swap-demo = { path = "../../demo" }

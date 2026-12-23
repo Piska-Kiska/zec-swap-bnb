@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["zec-swap", "demo", "cli", "web/wasm"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+
+# Stripping build scripts breaks them with some toolchain and macOS pairs.
+[profile.release.build-override]
+strip = false

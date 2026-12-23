@@ -1,0 +1,17 @@
+[package]
+name = "zec-swap-cli"
+description = "Command line example of zec-swap: address checks, payment links and checked price requests."
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[[bin]]
+name = "zec-swap"
+path = "src/main.rs"
+doc = false
+
+[dependencies]
+zec-swap = { path = "../zec-swap" }
+zec-swap-demo = { path = "../demo" }
